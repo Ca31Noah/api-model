@@ -117,7 +117,7 @@ def healthz():
         "classes": EMOTION_CLASSES
     }
 
-@app.post("/v1/emotion", response_model=EmotionResponse)
+@app.post("/emotion", response_model=EmotionResponse)
 async def infer_emotion(image: UploadFile = File(...), x_api_key: str = Header(default="")):
     if API_KEY and x_api_key != API_KEY:
         raise HTTPException(status_code=401, detail="Invalid API key")
